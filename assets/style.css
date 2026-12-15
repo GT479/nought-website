@@ -1,0 +1,90 @@
+/* Nought Studio — site styles. Fonts are self-hosted (SIL OFL), so no visitor data goes to Google. */
+@font-face{font-family:"Doto";src:url("fonts/doto-latin-900-normal.woff2") format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"Doto";src:url("fonts/doto-latin-700-normal.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Geist";src:url("fonts/geist-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Geist";src:url("fonts/geist-latin-500-normal.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Geist";src:url("fonts/geist-latin-600-normal.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url("fonts/geist-mono-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url("fonts/geist-mono-latin-500-normal.woff2") format("woff2");font-weight:500;font-display:swap}
+
+:root{
+  --bg:#000;--surface:#111;--outline:#2A2A2A;--fg:#FFF;--muted:#B5B5B5;--meta:#8A8A8A;--accent:#D71921;
+  --dot:rgba(255,255,255,.09);
+}
+@media (prefers-color-scheme: light){
+  :root{--bg:#F2F2F2;--surface:#FFF;--outline:#D0D0D0;--fg:#000;--muted:#3D3D3D;--meta:#5C5C5C;--dot:rgba(0,0,0,.08)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Geist",system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--fg)}a:hover{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+img,svg{display:block}
+
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.band{border-bottom:1px solid var(--outline)}
+.section{padding-top:96px;padding-bottom:96px}
+.dots{background-image:radial-gradient(circle,var(--dot) 1.2px,transparent 1.4px);background-size:14px 14px}
+
+.mono{font-family:"Geist Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;font-size:13px;color:var(--meta)}
+.display{font-family:"Doto","Geist Mono",monospace;font-weight:900;line-height:.9;margin:0}
+h1.display{font-size:clamp(64px,13vw,168px)}
+h1.display.small{font-size:clamp(56px,9vw,120px)}
+h2.display{font-size:clamp(36px,5vw,48px);line-height:1}
+h3{margin:0;font-size:21px;font-weight:600;line-height:1.3}
+p{margin:0}
+.lead{font-size:clamp(22px,3vw,32px);font-weight:500;line-height:1.25}
+.body{max-width:560px;font-size:18px;color:var(--muted)}
+.stack{display:flex;flex-direction:column;gap:24px}
+.stack-s{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.between{justify-content:space-between}
+
+/* header & footer */
+.nav{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:20px;padding-bottom:20px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-height:44px}
+.brand span{font-family:"Geist Mono",monospace;font-size:14px;letter-spacing:.12em}
+.brand .ring{fill:var(--fg)}
+.pill{display:inline-flex;align-items:center;min-height:44px;font-family:"Geist Mono",monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:0 18px;border:1px solid var(--outline);border-radius:999px}
+.footer{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;padding-top:32px;padding-bottom:48px;font-family:"Geist Mono",monospace;font-size:12px;letter-spacing:.06em;color:var(--meta)}
+.footer a{color:var(--meta)}
+.footer .note{max-width:420px;text-transform:none}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;background:var(--fg);color:var(--bg)}
+.btn:hover{color:var(--bg);opacity:.85}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--fg);font-weight:500;font-size:15px;min-height:44px;padding:0 20px}
+.btn.ghost:hover{color:var(--accent);border-color:var(--accent);opacity:1}
+.btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.grid.four{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.grid.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:40px}
+.card{background:var(--surface);border:1px solid var(--outline);border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:20px}
+.card.s{border-radius:20px;padding:28px;gap:10px}
+.card p{color:var(--muted)}
+.tag{font-family:"Geist Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border:1px solid var(--outline);border-radius:999px;color:var(--muted)}
+.card .display{font-size:40px;line-height:1}
+.meter{display:flex;gap:4px}
+.meter i{width:18px;height:6px;background:var(--outline)}
+.meter i.on{background:var(--fg)}
+
+/* app page */
+.hero-app{display:flex;flex-wrap:wrap;gap:56px;align-items:center}
+.hero-app>.stack{flex:1 1 420px;min-width:0}
+.phone{flex:0 1 280px;margin:0 auto;width:280px;aspect-ratio:9/19.5;background:var(--surface);border:1px solid var(--outline);border-radius:36px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.phone img{width:100%;height:100%;object-fit:cover}
+
+/* legal pages */
+.legal{max-width:720px;padding:80px 0 96px}
+.legal h1{font-size:clamp(40px,6vw,64px)}
+.legal h2{font-size:22px;font-weight:600;margin:48px 0 12px}
+.legal p,.legal li{color:var(--muted)}
+.legal p+p{margin-top:12px}
+.legal ul{padding-left:20px;margin:12px 0}
+.legal li+li{margin-top:6px}
+.legal strong{color:var(--fg);font-weight:600}
+.summary{margin-top:32px;background:var(--surface);border:1px solid var(--outline);border-radius:20px;padding:24px 28px}
+.summary p{color:var(--fg);font-weight:500}
