@@ -47,4 +47,6 @@ jobs:
         run: |
           test -f music/privacy/index.html
           test -f timer/privacy/index.html
+          test -f calendar/privacy/index.html
+          test -f agenda/privacy/index.html
           test -f CNAME
