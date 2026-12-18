@@ -1,0 +1,9 @@
+{
+  "recurse": true,
+  "skip": [
+    "^https://noughtstudio\\.co\\.uk",
+    "^https://ico\\.org\\.uk",
+    "^mailto:"
+  ],
+  "verbosity": "error"
+}

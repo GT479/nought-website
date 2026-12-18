@@ -1,0 +1,50 @@
+# Runs on every push and pull request. If any step fails, the commit gets a red X
+# on GitHub. It doesn't block the Pages deploy, but it tells you something is broken.
+name: Check site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Validates every page against the HTML spec and basic accessibility rules.
+      # Rules live in .htmlvalidate.json.
+      - name: Validate HTML
+        run: npx --yes html-validate@9 "**/*.html"
+
+      # Serves this commit's files over HTTP (as GitHub Pages will), crawls every
+      # page and fails on any broken link or missing image. It doesn't touch the
+      # live site. Settings live in linkinator.config.json.
+      - name: Check links
+        run: |
+          python3 -m http.server 8000 >/dev/null 2>&1 &
+          sleep 2
+          npx --yes linkinator@6 http://localhost:8000/ http://localhost:8000/404.html
+
+      # Hard rule 2: no third-party requests and no insecure links.
+      - name: No Google Fonts or http:// links
+        run: |
+          if grep -rn "fonts.googleapis\|fonts.gstatic\|http://" --include=*.html .; then
+            echo "::error::Found a third-party font or an http:// link (see lines above)."
+            exit 1
+          fi
+
+      # Hard rule 4: the Play Console privacy URLs must always exist.
+      - name: Privacy policy URLs exist
+        run: |
+          test -f music/privacy/index.html
+          test -f timer/privacy/index.html
+          test -f CNAME
