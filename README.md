@@ -23,7 +23,7 @@ Fonts are self-hosted on purpose: loading them from Google Fonts would send ever
 ## Before you publish: edit these
 
 1. **Your name in both privacy policies**: search for `[YOUR FULL NAME]` in `music/privacy/index.html` and `timer/privacy/index.html`. UK GDPR expects the controller to be identifiable.
-2. **Check the policies match the apps.** They say the apps do not request internet access and contain no analytics or crash reporting. Make sure neither `AndroidManifest.xml` contains `android.permission.INTERNET`, and that no Firebase or ad SDK is included (some libraries add INTERNET themselves; check the merged manifest in Android Studio).
+2. **Check the policies match the apps.** They say the apps contain no analytics or crash reporting, and all except Nought Weather say the app does not request internet access. Nought Weather's policy lists every service it contacts. Make sure neither `AndroidManifest.xml` contains `android.permission.INTERNET`, and that no Firebase or ad SDK is included (some libraries add INTERNET themselves; check the merged manifest in Android Studio).
 3. **When an app goes live**: on its app page, replace `href="#"` on the Google Play button with the Play Store URL, remove `aria-disabled="true"`, and change "Coming soon".
 4. **Screenshots**: replace the `<span>` inside `<div class="phone">` with `<img src="screenshot.png" alt="Nought Timer countdown screen">` and put the image in the app's folder.
 

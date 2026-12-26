@@ -49,4 +49,6 @@ jobs:
           test -f timer/privacy/index.html
           test -f calendar/privacy/index.html
           test -f agenda/privacy/index.html
+          test -f weather/privacy/index.html
+          test -f clock/privacy/index.html
           test -f CNAME
