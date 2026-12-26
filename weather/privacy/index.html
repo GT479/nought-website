@@ -35,7 +35,7 @@
 <h1 class="display" style="margin-top:16px">PRIVACY</h1>
 <p class="mono" style="margin-top:20px">Last updated 26 December 2026</p>
 
-<div class="summary"><p>In short: Nought Studio collects no personal data from Nought Weather. To get forecasts, the app sends the places you check, rounded to about 1 km, to Open-Meteo. Nobody gets your precise location.</p></div>
+<div class="summary"><p>In short: Nought Studio collects no personal data from Nought Weather. To get forecasts, the app sends the places you check, rounded to about 1 km, to Open-Meteo for forecasts and to LibreWXR for radar. Nobody gets your precise location.</p></div>
 
 <h2>Who we are</h2>
 <p>Nought Weather is made by Garry Taylor, an independent developer based in the United Kingdom, who publishes apps under the name Nought Studio. Garry is responsible for your data under this policy. You can contact us at <a href="mailto:hello@noughtstudio.co.uk">hello@noughtstudio.co.uk</a>.</p>
@@ -48,24 +48,35 @@
 <ul>
 <li><strong>Open-Meteo</strong> (forecasts, air quality and town search). For each of your places, the app sends its latitude and longitude, <strong>rounded to two decimal places</strong> (about 1 km). When you search for a town, it sends the text you type. Like any website, Open-Meteo also sees your IP address and the app's name and version. Open-Meteo handles this under its own <a href="https://open-meteo.com/en/terms">terms and privacy policy</a>.</li>
 <li><strong>Our warnings service</strong> (Met Office warnings). The app asks our own small server, hosted on Cloudflare, for the current list of all UK warnings, and works out on your phone which ones cover your places. The request contains <strong>no location</strong>. Cloudflare has to see your IP address to send the reply. We have turned off request logging, so we keep no record of it.</li>
+<li><strong>LibreWXR</strong> (rain radar and the next-hour rain forecast). The radar card on each place asks for the radar pictures around that place, and the radar map asks for the area you are looking at. The next-hour forecast sends the place's latitude and longitude, <strong>rounded to two decimal places</strong>. LibreWXR, an independent radar service, also sees your IP address. See its <a href="https://librewxr.net/terms.html">terms</a>.</li>
+<li><strong>OpenFreeMap</strong> (the radar map's streets and place names). When you open the radar map, the app downloads map pieces for the area you are looking at, so OpenFreeMap sees that area and your IP address. See <a href="https://openfreemap.org">openfreemap.org</a>.</li>
 <li><strong>Links you tap</strong>, such as Met Office or Open-Meteo pages, open in your browser and are covered by those websites' own policies.</li>
 </ul>
-<p>Nothing else is sent. The app contains no third-party analytics or advertising code. The lawful basis for sending this data is our legitimate interest in giving you the forecast you asked for. Open-Meteo and Cloudflare may process it outside the UK.</p>
+<p><strong>In the background.</strong> Home screen widgets fetch a new forecast from Open-Meteo for their place about every two hours. If you turn on <strong>Rain soon</strong> alerts (off unless you choose them), the app sends the chosen place's rounded coordinates to LibreWXR about every 15 minutes to check the radar. Both use saved places, or where your phone was the last time you opened the app. Neither checks your location in the background.</p>
+<p>Nothing else is sent. The app contains no third-party analytics or advertising code. The lawful basis for sending this data is our legitimate interest in giving you the forecast you asked for. Open-Meteo, LibreWXR, OpenFreeMap and Cloudflare may process it outside the UK.</p>
 
 <h2>Your location</h2>
 <p>Location is optional. The app works fully with places you add by name.</p>
 <ul>
 <li>If you tap <strong>Use my location</strong>, Android asks whether to share your <strong>approximate</strong> location. The app never asks for your precise location, and never uses it in the background.</li>
-<li>Your position is rounded, as above, before it is sent to Open-Meteo. It is not turned into a place name, so it is shown as "My location".</li>
+<li>Your position is rounded, as above, before it is sent to Open-Meteo or LibreWXR. It is not turned into a place name, so it is shown as "My location".</li>
 <li>The app gets your position from Android's own location service. If Google Location Accuracy is turned on in your phone's settings, Google may handle location data under its own privacy policy.</li>
 </ul>
 
 <h2>Permissions</h2>
 <p>The app asks only for what it needs:</p>
-<ul><li><strong>Approximate location</strong> (optional): asked for only when you tap Use my location, as described above.</li></ul>
-<p>Android also grants this automatically when you install the app, without asking:</p>
-<ul><li><strong>Internet access</strong>: to fetch forecasts and warnings, as described above.</li></ul>
-<p>You can withdraw location permission at any time in your phone's Settings.</p>
+<ul>
+<li><strong>Approximate location</strong> (optional): asked for only when you tap Use my location, as described above.</li>
+<li><strong>Notifications</strong> (optional): asked for only when you turn on Rain soon alerts.</li>
+</ul>
+<p>Android also grants these automatically when you install the app, without asking:</p>
+<ul>
+<li><strong>Internet access</strong>: to fetch forecasts, radar, maps and warnings, as described above.</li>
+<li><strong>View network connections</strong>: so widgets and alerts only try to fetch when you are online.</li>
+<li><strong>Run at startup</strong>, <strong>prevent phone from sleeping</strong> and <strong>run foreground service</strong>: added by Android's WorkManager library so the widget and alert checks keep their schedule after a restart and can finish once started.</li>
+</ul>
+<p>The app does not hold precise location permission. The map library asks for it, and the app removes that request.</p>
+<p>You can withdraw location or notification permission at any time in your phone's Settings.</p>
 
 <h2>Data stored on your device</h2>
 <p>Your places, settings and the latest forecasts are saved in the app's private storage on your phone, so it can show the weather without a connection. Uninstalling the app or clearing its data deletes them. We have no copy.</p>
